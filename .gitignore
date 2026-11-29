@@ -22,3 +22,8 @@ lectures/06/homework
 
 # 第7回復習用
 lectures/07/learning_log
+# 第8回: MLflow の記録（app/gate.py は .cache/mlflow/ に書く。オプションなしで mlflow server を起動したときの置き場所も除く）
+.cache/mlflow/
+mlflow.db
+mlruns/
+mlartifacts/

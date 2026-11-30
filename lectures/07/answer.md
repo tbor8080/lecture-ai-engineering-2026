@@ -83,8 +83,31 @@
 - どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
 - やったこと：
 - 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
+* 動作: デプロイ
+* 公開範囲: allowed_emailsのユーザのみ
+* 構成: 
+```
+フロントエンド／配信：aws_s3_bucket.website、aws_cloudfront_distribution.website など
+
+認証：aws_cognito_user_pool.chatbot、aws_cognito_user_pool_client.chatbot、aws_cognito_user.allowed[0]
+
+API エンドポイント：aws_api_gateway_*（chatbot REST API、/chat リソース、cognito オーソライザ、prod ステージ）
+
+チャット処理（バックエンド）：aws_lambda_function.chat、aws_iam_role.chat_lambda（Bedrock 権限・基本実行権限）
+
+ログ：aws_cloudwatch_log_group.chat_lambda
+```
+* 月額試算:
+     * nova-liteの場合: $input: 0.06/1M / output:0.24/1M$
+     * 入力/出力合算: $ \frac{96}{1,000,000}\times 0.06+\frac{56}{1,000,000}\times 0.24 = \$0.0000192 $
+     * $20,000 \times \$0.0000192 = \mathbf{\$0.384\text{ / 月}}\quad (\text{1ドル150円換算で約58円})$
+
 - AI ツールを使った箇所と、自分で確かめた範囲：
+     * 月額試算をAmazonのhttps://aws.amazon.com/jp/bedrock/pricing/などを参考にしながら、生成AIに計算方法を聞きながら、最終的なBedrockの計算にたどり着きました。
+     * 構成については、terraform state listを実行しました。構成については、生成AIに聞きながら、それぞれの構成について学びました。
 - 気づき・疑問：
+     * 月額試算で、そのほかのLambdaなども同様に計算すれば、良いことがわかった。
+     * 一つのサービスの立ち上げにさまざまなサービスが絡み合っていることがわかった。
 
 ### 実装 の記録
 

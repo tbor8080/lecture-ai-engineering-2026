@@ -4,20 +4,74 @@
 
 <!-- アカウント ID・メールアドレス・トークン・パスワード・画面の URL は書かないでください。`aws sts get-caller-identity` の `Arn` にはメールアドレスが含まれるので貼りません。plan は、problem.md の STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から貼ります。終わらなかった STEP は、空欄のままでかまいません。 -->
 
-- STEP 3 の plan の最後の行：
+- STEP 3 の plan の最後の行： Plan: 36 to add, 0 to change, 0 to destroy.
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
 
 ```text
+# aws_lambda_function.chat will be created
+  + resource "aws_lambda_function" "chat" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + filename                       = "./.build/chat_lambda.zip"
+      + function_name                  = "simplechat-chat"
+      + handler                        = "index.lambda_handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 128
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + region                         = "us-east-1"
+      + reserved_concurrent_executions = -1
+      + response_streaming_invoke_arn  = (known after apply)
+      + role                           = (known after apply)
+      + runtime                        = "python3.14"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "brxEawySDbKyPxuBaYHMWxOTTst568fAsfmeVyulcu0="
+      + source_code_size               = (known after apply)
+      + tags_all                       = {
+          + "Environment" = "Dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "simplechat"
+        }
+      + timeout                        = 30
+      + version                        = (known after apply)
 
+      + environment {
+          + variables = {
+              + "MODEL_ID"                = "us.amazon.nova-lite-v1:0"
+              + "SHARED_BEDROCK_ROLE_ARN" = "arn:aws:iam::<ID>:role/simplechat-shared-bedrock"
+            }
+        }
+
+      + ephemeral_storage (known after apply)
+
+      + logging_config (known after apply)
+
+      + tracing_config (known after apply)
+    }
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+- STEP 4 の apply の最後の行：Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
+- STEP 4 の `cloudfront_distribution_id`：E2W4EVYXWTNDXU
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/2 401 
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
 ```text
-
+2026-11-30T11:47:07.234000+00:00 2026/11/30/[$LATEST]44a92b282f874538afb8b28cfcc8166f Using model: us.amazon.nova-lite-v1:0
+2026-11-30T11:47:07.997000+00:00 2026/11/30/[$LATEST]44a92b282f874538afb8b28cfcc8166f Bedrock response: {"output": {"message": {"content": [{"text": "こんにちは！今日はどんなことをお手伝いできるでしょうか？質問があれば遠慮なく聞いてくださいね。😊"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 2, "outputTokens": 26, "totalTokens": 28, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-11-30T11:47:08.014000+00:00 2026/11/30/[$LATEST]44a92b282f874538afb8b28cfcc8166f REPORT RequestId: 1f199053-ae51-41d3-9f39-e161f41c7246    Duration: 2680.71 ms    Billed Duration: 3037 ms        Memory Size: 128 MB     Max Memory Used: 90 MB     Init Duration: 356.00 ms
+2026-11-30T11:47:13.087000+00:00 2026/11/30/[$LATEST]44a92b282f874538afb8b28cfcc8166f Using model: us.amazon.nova-lite-v1:0
+2026-11-30T11:47:13.651000+00:00 2026/11/30/[$LATEST]44a92b282f874538afb8b28cfcc8166f Bedrock response: {"output": {"message": {"content": [{"text": "こんにちは！今、何をして過ごしていますか？趣味や興味があることなど、ぜひ教えてください。また、何か特定の情報や質問があれば、お手伝いしますよ。😊"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 36, "outputTokens": 47, "totalTokens": 83, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-11-30T11:47:13.653000+00:00 2026/11/30/[$LATEST]44a92b282f874538afb8b28cfcc8166f REPORT RequestId: 9df619d9-34c6-43c0-bce8-27ab09afac52    Duration: 566.75 ms     Billed Duration: 567 ms Memory Size: 128 MB     Max Memory Used: 90 MB
+2026-11-30T11:47:21.619000+00:00 2026/11/30/[$LATEST]44a92b282f874538afb8b28cfcc8166f Using model: us.amazon.nova-lite-v1:0
+2026-11-30T11:47:22.348000+00:00 2026/11/30/[$LATEST]44a92b282f874538afb8b28cfcc8166f Bedrock response: {"output": {"message": {"content": [{"text": "講義の演習中なんですね！頑張っています。演習で特に難しいところはありますか？それとも、特定のトピックについて質問があるでしょうか？お手伝いできることがあれば、遠慮なく聞いてくださいね。😊"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 96, "outputTokens": 56, "totalTokens": 152, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-11-30T11:47:22.350000+00:00 2026/11/30/[$LATEST]44a92b282f874538afb8b28cfcc8166f REPORT RequestId: 9580b5bc-b1eb-42fe-bbe9-bd35af22275e    Duration: 731.89 ms     Billed Duration: 732 ms Memory Size: 128 MB     Max Memory Used: 90 MB
 ```
 
 - 気づき・疑問：

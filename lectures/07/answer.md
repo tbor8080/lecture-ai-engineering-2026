@@ -113,7 +113,11 @@ API エンドポイント：aws_api_gateway_*（chatbot REST API、/chat リソ�
 
 <!-- 実装まで進んだら書きます。 -->
 
-- 変更したところと理由：
+- 変更したところと理由： `us.amazon.nova-lite-v1:0`$\rightarrow$`us.amazon.nova-micro-v1:0`
+     <details>
+     <summary>理由</summary>
+
+     </details>
 - plan の差分（最後の行と、変わるリソース）：
 - 変更の前後の結果（同じ質問での違い）：
 - 戻し方と、戻した結果：

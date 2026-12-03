@@ -19,3 +19,6 @@ learning_log/
 # 第6回: MCPサーバー追加後の各コマンドのログ/宿題のログ
 lectures/06/exercises
 lectures/06/homework
+
+lectures/07/README.md
+lectures/07/monthly_pricing.py

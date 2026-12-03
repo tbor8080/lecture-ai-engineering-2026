@@ -82,28 +82,29 @@
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
 - どこまで進んだか：基礎 / 実装
-<!--  / 発展1 / 発展2 -->
 - やったこと：
+  - Terraform を使って AWS 上に認証機能付き AI チャットボットの環境を構築し、ログイン後のチャット利用や未認証アクセス時の拒否（HTTP 401）を確認した。
+  - `terraform state list` や CloudWatch Logs を使って構成リソースと動作ログ（トークン数・実行時間）を確認し、Bedrock の月額試算を行った。
+  - `model_id` を `us.amazon.nova-micro-v1:0` に変更してモデル切り替えの差分・応答・トークン数を比較した後、`us.amazon.nova-lite-v1:0` に戻した。
 - 基礎の記録（動作・公開範囲・構成・月額試算）：
-  * **動作:** Simple Chatのデプロイ
-  * **公開範囲:** allowed_emailsのユーザのみ
-  * **構成:**
-    - フロントエンド／配信：aws_s3_bucket.website、aws_cloudfront_distribution.website など
-    - 認証：aws_cognito_user_pool.chatbot、aws_cognito_user_pool_client.chatbot、aws_cognito_user.allowed[0]
-    - API エンドポイント：aws_api_gateway_*（chatbot REST API、/chat リソース、cognito オーソライザ、prod ステージ）
-    - チャット処理（バックエンド）：aws_lambda_function.chat、aws_iam_role.chat_lambda（Bedrock 権限・基本実行権限）
-    - ログ：aws_cloudwatch_log_group.chat_lambda
-  * **月額試算**:
-      * **nova-lite**: $input: 0.06/1M / output:0.24/1M$
-      * **入力/出力合算**: $ \frac{96}{1,000,000}\times 0.06+\frac{56}{1,000,000}\times 0.24 = \$0.0000192 $
-      * $20,000 \times \$0.0000192 = \mathbf{\$0.384\text{ / 月}}$
-
+  - 動作：Simple Chat のデプロイ
+  - 公開範囲：`allowed_emails` のユーザのみ
+  - 構成：
+    - フロントエンド／配信：`aws_s3_bucket.website`、`aws_cloudfront_distribution.website` など
+    - 認証：`aws_cognito_user_pool.chatbot`、`aws_cognito_user_pool_client.chatbot`、`aws_cognito_user.allowed[0]`
+    - API エンドポイント：`aws_api_gateway_*`（chatbot REST API、`/chat` リソース、cognito オーソライザ、`prod` ステージ）
+    - チャット処理（バックエンド）：`aws_lambda_function.chat`、`aws_iam_role.chat_lambda`（Bedrock 権限・基本実行権限）
+    - ログ：`aws_cloudwatch_log_group.chat_lambda`
+  - 月額試算：
+    - `nova-lite`：input: `$0.06 / 1M` / output: `$0.24 / 1M`
+    - 入力/出力合算：$\frac{96}{1,000,000}\times 0.06+\frac{56}{1,000,000}\times 0.24 = 0.0000192$
+    - 月額概算（20,000回利用時）：$20,000 \times 0.0000192 = \mathbf{\$0.384\text{ / 月}}$
 - AI ツールを使った箇所と、自分で確かめた範囲：
-     * 月額試算をAmazonの[Amazon Bedrock の料金](https://aws.amazon.com/jp/bedrock/pricing/)などを参考にし、生成AIに計算方法を聞きながら、最終的なBedrockの計算にたどり着きました。
-     * 構成については、terraform state listを実行しました。構成については、生成AIに聞きながら、それぞれの構成について学びました。
+  - 月額試算を Amazon の [Amazon Bedrock の料金](https://aws.amazon.com/jp/bedrock/pricing/) などを参考にし、生成 AI に計算方法を聞きながら、最終的な Bedrock の計算にたどり着いた。
+  - 構成については、`terraform state list`を実行し、生成 AIに聞きながらそれぞれの構成について学んだ。
 - 気づき・疑問：
-     * 月額試算で、そのほかのLambdaなども同様に計算すれば、良いことがわかった。
-     * 一つのサービスの立ち上げにさまざまなサービスが絡み合っていることがわかった。
+  - 月額試算で、そのほかの Lambda なども同様に計算すればよいことが分かった。
+  - 一つのサービスの立ち上げにさまざまなサービスが絡み合っていることが分かった。
 
 --- 
 (実装・発展1・発展2 は下の欄に書きます)

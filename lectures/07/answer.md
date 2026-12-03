@@ -45,7 +45,7 @@
       + environment {
           + variables = {
               + "MODEL_ID"                = "us.amazon.nova-lite-v1:0"
-              + "SHARED_BEDROCK_ROLE_ARN" = "arn:aws:iam::<ID>:role/simplechat-shared-bedrock"
+              + "SHARED_BEDROCK_ROLE_ARN" = "arn:aws:iam::<ACCOUNT_ID>:role/simplechat-shared-bedrock"
             }
         }
 
@@ -109,21 +109,30 @@
 ### 実装 の記録
 
 <!-- 実装まで進んだら書きます。 -->
-
-- 変更したところと理由： `us.amazon.nova-lite-v1:0`$\rightarrow$`us.amazon.nova-micro-v1:0`
-     <details>
-     <summary>理由</summary>
-
-     </details>
+- 別日にチャットアプリをdeployし直して行いました。（model_id:`us.amazon.nova-micro-v1:0`でdeploy）
+- 変更したところと理由： `us.amazon.nova-micro-v1:0`$\rightarrow$`us.amazon.nova-lite-v1:0`
+    <details>
+    <summary>理由</summary>
+    1. `aws_lambda_function.chat`のモデル変更が容易であるかを確かめたかった。
+    2. モデルの変更によって、Chatにどのような変化があるのか？それともないのか？（主に返答の内容や速度）
+    </details>
 - plan の差分（最後の行と、変わるリソース）：
-- 変更の前後の結果（同じ質問での違い）：
+- 最後の行: `Plan: 0 to add, 1 to change, 0 to destroy.`
+- 変わるリソース: 
+  ```text
+  Changes to Outputs:
+    ~ model_id                   = "us.amazon.nova-micro-v1:0" -> "us.amazon.nova-lite-v1:0"
+  ```
+- 変更の前後の結果（同じ質問での違い）：「100字以内で説明してください」と制約をつけた場合、両モデルとも出力が途中で切れにくくなった一方で、Nova Microは同じ質問に対する回答の揺れが大きい傾向が見られた。実際、ログを比較した際に`outputTokens`を比較すると、`nova-lite`は 165〜171トークン とほぼ一定で安定していたのに対し、`nova-micro`では、135〜325トークン とバラつきが大きかった。
 - 戻し方と、戻した結果：
+  - 戻し方: `terraform.tfvars`の`model_id`の変更
+  - 戻した結果: `nova-lite`に戻した状態でChatを行ったところ、体感上の待機時間の変化はなく、ログを確認してもメモリサイズ（128 MBやInit Duration（約350〜370ms前後）などの基盤側の数値に大きな変化は見られなかった。
 
 ### 発展1 の記録
 
 <!-- 発展1 まで進んだら書きます。API キーは書きません。 -->
 
-- 接続先と、使ったモデル：
+- 接続先と、使ったモデル：Gemini API
 - API の仕様（認証・リクエストとレスポンスの形）：
 - API キーの渡し方：
 - 観測した失敗と、その原因・修正の根拠：

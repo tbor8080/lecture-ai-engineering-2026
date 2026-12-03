@@ -108,9 +108,9 @@
 (実装・発展1・発展2 は下の欄に書きます)
 ### 実装 の記録
 
-- 別日にチャットアプリを deploy し直して行いました（`model_id: us.amazon.nova-micro-v1:0` で deploy）。
+- 演習は `us.amazon.nova-lite-v1:0` で行い、実装のためにdeploy前に `model_id`を`us.amazon.nova-micro-v1:0`へ変更してdeployし、その後、`us.amazon.nova-lite-v1:0`へ戻した。
 - 変更したところと理由：
-  - 変更したところ：`terraform.tfvars` の `model_id` を `us.amazon.nova-micro-v1:0` → `us.amazon.nova-lite-v1:0` に変更
+  - 変更したところ：`terraform.tfvars`の`model_id`を`us.amazon.nova-lite-v1:0` $\rightarrow$ `us.amazon.nova-micro-v1:0`に変更してdeploy
   - 理由：
     1. `aws_lambda_function.chat` のモデル変更が容易であるかを確かめたかったため。
     2. モデルの変更によって、Chat にどのような変化があるのか（主に返答の内容や速度）、それともないのかを確認したかったため。
@@ -118,14 +118,14 @@
   - 最後の行：`Plan: 0 to add, 1 to change, 0 to destroy.`
   - 変わるリソース：
     - `aws_lambda_function.chat`（環境変数 `MODEL_ID` の変更）
-    - `Changes to Outputs`: `~ model_id = "us.amazon.nova-micro-v1:0" -> "us.amazon.nova-lite-v1:0"`
+    - `Changes to Outputs`:`model_id`の値変更
 - 変更の前後の結果（同じ質問での違い）：
   - 「100字以内で説明してください」と制約をつけた場合、両モデルとも出力が途中で切れにくくなった一方で、Nova Micro は同じ質問に対する回答の揺れが大きい傾向が見られた。
   - 実際、ログの `outputTokens` を比較すると、Nova Lite は **165〜171トークン** とほぼ一定で安定していたのに対し、Nova Micro は **135〜325トークン** とバラつきが大きかった。
 - 戻し方と、戻した結果：
-  - 戻し方：`terraform.tfvars` の `model_id` を元の値（`us.amazon.nova-micro-v1:0`）に戻し、`terraform apply` を実行した。
-  - 戻した結果：元の状態に戻した状態で Chat を行ったところ、体感上の待機時間の変化はなく、ログを確認してもメモリサイズ（128 MB）や `Init Duration`（約350〜370ms前後）などの基盤側の数値に大きな変化は見られなかった。
-
+  - 戻し方：`terraform.tfvars`の`model_id`を元の `us.amazon.nova-lite-v1:0` に戻し、`terraform plan` / `terraform apply` を実行した。
+  - 戻した結果：`nova-lite` に戻した状態で Chat を行ったところ、体感上の待機時間の変化はなく、ログを確認してもメモリサイズ（128 MB）や`Init Duration`（約350〜370ms前後）などの基盤側の数値に大きな変化は見られなかった。
+---  
 ### 発展1 の記録
 
 <!-- 発展1 まで進んだら書きます。API キーは書きません。 -->

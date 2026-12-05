@@ -105,6 +105,8 @@
 - 気づき・疑問：
   - 月額試算で、そのほかの Lambda なども同様に計算すればよいことが分かった。
   - 一つのサービスの立ち上げにさまざまなサービスが絡み合っていることが分かった。
+  - Bedrockのモデル変更では、速度の差はログを確認しても差を感じないが、回答内容ではモデルサイズによって、揺らぎの大きさの違いが見て取れた。
+  - Bedrockから、Geminiへの変更では、
 
 --- 
 (実装・発展1・発展2 は下の欄に書きます)
@@ -134,10 +136,19 @@
 
 - 接続先と、使ったモデル：Gemini API
 - API の仕様（認証・リクエストとレスポンスの形）：
-- API キーの渡し方：
-- 観測した失敗と、その原因・修正の根拠：
-- 動作の結果（Lambda のログなど）：
-- 元に戻した結果（発展2 に進む場合。plan の最後の行と、ログの `Using model:`）：
+  #### Request Header
+  - x-goog-api-key: `${GEMINI_API_KEY}`
+  - Content-Type: `application/json`
+  #### Request Data
+  - `{"contents":[{"role":"user","parts":[{"text":"桃太郎の話を3行で教えて"}]}]}`
+  #### Response
+  - 形式: `application/json`
+  - `candidates[0].content.parts[0].text`: 桃から生まれた桃太郎が、犬・猿・キジを仲間にして鬼ヶ島へ行き、見事に鬼を退治して宝物を持って村へ帰りました。
+  
+- API キーの渡し方：AWS Secrets Managerから、
+- 観測した失敗と、その原因・修正の根拠： 失敗はなし
+- 動作の結果（Lambda のログなど）： 
+- 元に戻した結果（発展2 に進む場合。plan の最後の行と、ログの `Using model:`）：gemini-3.5-flash-lite
 
 ### 発展2 の記録
 

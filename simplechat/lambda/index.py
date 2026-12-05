@@ -33,6 +33,13 @@ MODEL_ID = os.environ.get("MODEL_ID", "us.amazon.nova-lite-v1:0")
 # そちらの Bedrock を呼ぶ。使えるのは Amazon Nova のモデルだけ。
 # ------------------------------------------------------------
 SHARED_BEDROCK_ROLE_ARN = os.environ.get("SHARED_BEDROCK_ROLE_ARN", "")
+# Add: 発展1
+from google import genai
+from app.config import MODEL
+from google.genai import types
+import io
+GEMINI_SECRET_ARN = os.environ.get("GEMINI_SECRET_ARN", "")
+_gemini_api_key = None
 use_shared_bedrock = False   # 一度切り替えたら、この Lambda が動いている間は共有のほうを使う
 shared_bedrock_client = None
 shared_bedrock_expiration = None
@@ -69,8 +76,84 @@ def get_shared_bedrock_client():
         shared_bedrock_expiration = credentials["Expiration"]
     return shared_bedrock_client
 
+def get_gemini_client():
+    # boto3.client("secretsmanager").get_secret_value(SecretId=...)
+    global _gemini_api_key
+    if _gemini_api_key is None:
+        resp = boto3.client("secretsmanager").get_secret_value(SecretId=GEMINI_SECRET_ARN)
+        secret_string = resp["SecretString"]
+        _gemini_api_key = secret_string
+    _gemini_client = genai.Client(api_key=_gemini_api_key)
+    return _gemini_client
+
+def invoke_gemini(**kwargs):
+    """
+    from app.config import MODEL
+    modelId=MODEL_ID,
+    body=json.dumps(request_payload),
+    contentType="application/json"
+    payload:
+    {
+        "messages": bedrock_messages,
+        "inferenceConfig": {
+            "maxTokens": 512,
+            "stopSequences": [],
+            "temperature": 0.7,
+            "topP": 0.9
+        }
+    }
+    """
+    
+    raw_body = kwargs.get("body")
+    body = raw_body if isinstance(raw_body, dict) else json.loads(raw_body or "{}")
+    raw_messages = body.get("messages", [])
+    contents: list[types.Content] = []
+    for msg in raw_messages:
+        if not isinstance(msg, dict):
+            continue
+        role = "model" if msg.get("role") == "assistant" else "user"
+        parts: list[types.Part] = []
+        if msg.get("role") == "assistant":
+            msg["role"] = "model"
+        parts: list[types.Part] = []
+        for block in msg.get("content", []):
+            if isinstance(block, dict) and "text" in block:
+                parts.append(types.Part.from_text(text=str(block["text"])))
+            elif isinstance(block, str):
+                parts.append(types.Part.from_text(text=block))
+        if parts:
+            contents.append(types.Content(role=role, parts=parts))
+
+    infos = body.get("inferenceConfig") or {}
+    config = types.GenerateContentConfig(
+        max_output_tokens=infos.get("maxTokens"),
+        temperature=infos.get("temperature"),
+        top_p=infos.get("topP"),
+        stop_sequences=infos.get("stopSequences") or None,
+    )
+    client = get_gemini_client()
+    gem_res = client.models.generate_content(
+        model=MODEL,
+        contents=contents,
+        config=config
+    )
+    text = gem_res.text or ""
+    bedrock_payload = {
+        "output": {
+            "message": {
+                "role": "assistant",
+                "content": [{"text": text}],
+            }
+        }
+    }
+    response = json.dumps(bedrock_payload, ensure_ascii=False)
+    return {
+        "body": io.BytesIO(response.encode("utf-8"))
+    }
 
 def invoke_bedrock(**kwargs):
+    # 実装1: Gemini API実装
+    return get_gemini_client(**kwargs)
     # まず自分のアカウントの Bedrock を呼び、使えないときだけ共有のほうに切り替える
     global use_shared_bedrock
     if not use_shared_bedrock:

@@ -13,3 +13,57 @@
 {"hook": "test_built_index_can_be_searched:39", "rag_plus_context": false, "result_count": 2, "adjacent_count": 0, "query": "質問", "time_ms": 0.22167400038597407, "timestamp": "26-11-23 13:48:24"}
 {"hook": "test_built_index_can_be_searched:39", "rag_plus_context": false, "result_count": 2, "adjacent_count": 0, "query": "質問", "time_ms": 0.16769200010458007, "timestamp": "26-11-26 14:01:54"}
 {"hook": "test_built_index_can_be_searched:39", "rag_plus_context": false, "result_count": 2, "adjacent_count": 0, "query": "質問", "time_ms": 0.05829100155096967, "timestamp": "26-12-05 14:14:55"}
+{"hook": "test_built_index_can_be_searched:39", "rag_plus_context": false, "result_count": 2, "adjacent_count": 0, "query": "質問", "time_ms": 0.06995800001163843, "timestamp": "26-12-07 08:34:16"}
+{"hook": "test_built_index_can_be_searched:39", "rag_plus_context": false, "result_count": 2, "adjacent_count": 0, "query": "質問", "time_ms": 0.061874999971678335, "timestamp": "26-12-07 08:34:49"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "AIエンジニアリング 5つの工程", "time_ms": 0.1875830000130918, "timestamp": "26-12-07 08:34:52"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "LoRA 固定 学習 第2回", "time_ms": 0.37258300000075906, "timestamp": "26-12-07 08:34:54"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "エージェント ループ 仕組み", "time_ms": 0.26050000002442175, "timestamp": "26-12-07 08:34:56"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "ループ ツールの結果を自動的にモデルに入力する ハーネス", "time_ms": 0.3393339999888667, "timestamp": "26-12-07 08:34:57"}
+{"hook": "test_built_index_can_be_searched:39", "rag_plus_context": false, "result_count": 2, "adjacent_count": 0, "query": "質問", "time_ms": 0.057291000018722116, "timestamp": "26-12-07 08:36:17"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "AIエンジニアリング 5つの工程", "time_ms": 0.24291699998002514, "timestamp": "26-12-07 08:36:20"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "LoRA 固定 学習", "time_ms": 0.3370840000229691, "timestamp": "26-12-07 08:36:23"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "エージェント ループ", "time_ms": 0.2917500000307882, "timestamp": "26-12-07 08:36:25"}
+{"hook": "test_built_index_can_be_searched:39", "rag_plus_context": false, "result_count": 2, "adjacent_count": 0, "query": "質問", "time_ms": 0.062375000084102794, "timestamp": "26-12-07 09:31:22"}
+{"hook": "test_built_index_can_be_searched:39", "rag_plus_context": false, "result_count": 2, "adjacent_count": 0, "query": "質問", "time_ms": 0.06929100004526845, "timestamp": "26-12-07 09:31:50"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "AIエンジニアリング 5つの工程", "time_ms": 0.5529999999680513, "timestamp": "26-12-07 09:31:53"}
+{"hook": "test_built_index_can_be_searched:39", "rag_plus_context": false, "result_count": 2, "adjacent_count": 0, "query": "質問", "time_ms": 0.06183400000736583, "timestamp": "26-12-07 09:32:22"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "AIエンジニアリング 5つの工程", "time_ms": 0.5483749998802523, "timestamp": "26-12-07 09:32:25"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "LoRA 固定 学習", "time_ms": 0.253417000067202, "timestamp": "26-12-07 09:32:28"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "エージェント ループ 仕組み 第3回", "time_ms": 0.3109580000000278, "timestamp": "26-12-07 09:32:30"}
+{"hook": "test_built_index_can_be_searched:39", "rag_plus_context": false, "result_count": 2, "adjacent_count": 0, "query": "質問", "time_ms": 0.0692090000029566, "timestamp": "26-12-07 09:34:21"}
+{"hook": "test_built_index_can_be_searched:39", "rag_plus_context": false, "result_count": 2, "adjacent_count": 0, "query": "質問", "time_ms": 0.057041999980356195, "timestamp": "26-12-07 09:34:53"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "AIエンジニアリング 5つの工程", "time_ms": 0.33058400003938004, "timestamp": "26-12-07 09:34:56"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "LoRA 固定 学習 第2回", "time_ms": 0.362083000027269, "timestamp": "26-12-07 09:34:58"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "エージェント ループ 仕組み", "time_ms": 0.2973749999455322, "timestamp": "26-12-07 09:35:00"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "ループ ツールの結果を自動的にモデルに入力する", "time_ms": 0.12079200018888514, "timestamp": "26-12-07 09:35:01"}
+{"hook": "test_built_index_can_be_searched:39", "rag_plus_context": false, "result_count": 2, "adjacent_count": 0, "query": "質問", "time_ms": 0.05791699982182763, "timestamp": "26-12-07 09:36:18"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "AIエンジニアリング 5つの工程 第1回", "time_ms": 0.1628749998872081, "timestamp": "26-12-07 09:36:20"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "LoRA 固定 学習", "time_ms": 0.33595900004002033, "timestamp": "26-12-07 09:36:23"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "エージェント ループ 仕組み", "time_ms": 0.28841700009252236, "timestamp": "26-12-07 09:36:25"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "ループ ツールの結果を自動的にモデルに入力する ハーネス", "time_ms": 0.23229199996421812, "timestamp": "26-12-07 09:36:26"}
+{"hook": "test_built_index_can_be_searched:39", "rag_plus_context": false, "result_count": 2, "adjacent_count": 0, "query": "質問", "time_ms": 0.05720800004382909, "timestamp": "26-12-07 09:40:09"}
+{"hook": "test_built_index_can_be_searched:39", "rag_plus_context": false, "result_count": 2, "adjacent_count": 0, "query": "質問", "time_ms": 0.05791599983240303, "timestamp": "26-12-07 09:42:11"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "AIエンジニアリング 5つの工程", "time_ms": 0.3627500000220607, "timestamp": "26-12-07 09:42:13"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "LoRA 固定 学習 第2回", "time_ms": 0.343957999803024, "timestamp": "26-12-07 09:42:16"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "エージェント ループ 仕組み", "time_ms": 0.14800000008108327, "timestamp": "26-12-07 09:42:18"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "ループ ツールの結果を自動的にモデルに入力する ハーネス", "time_ms": 0.10300000008101051, "timestamp": "26-12-07 09:42:20"}
+{"hook": "test_built_index_can_be_searched:39", "rag_plus_context": false, "result_count": 2, "adjacent_count": 0, "query": "質問", "time_ms": 0.07345799986069323, "timestamp": "26-12-07 10:43:36"}
+{"hook": "test_built_index_can_be_searched:39", "rag_plus_context": false, "result_count": 2, "adjacent_count": 0, "query": "質問", "time_ms": 0.05745799990108935, "timestamp": "26-12-07 10:44:08"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "AIエンジニアリングの5つの工程", "time_ms": 0.37141699976928066, "timestamp": "26-12-07 10:45:32"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "LoRA 何を固定 学習", "time_ms": 0.3185420000590966, "timestamp": "26-12-07 10:45:36"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "エージェント ループ 仕組み", "time_ms": 0.3561249995982507, "timestamp": "26-12-07 10:46:10"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "AIエンジニアリングの5つの工程", "time_ms": 0.1825420004024636, "timestamp": "26-12-07 10:46:15"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "LoRA 固定 学習", "time_ms": 0.193708000551851, "timestamp": "26-12-07 10:46:21"}
+{"hook": "test_built_index_can_be_searched:39", "rag_plus_context": false, "result_count": 2, "adjacent_count": 0, "query": "質問", "time_ms": 0.05545800013351254, "timestamp": "26-12-07 10:47:31"}
+{"hook": "test_built_index_can_be_searched:39", "rag_plus_context": false, "result_count": 2, "adjacent_count": 0, "query": "質問", "time_ms": 0.061083000218786765, "timestamp": "26-12-07 10:48:22"}
+{"hook": "test_built_index_can_be_searched:39", "rag_plus_context": false, "result_count": 2, "adjacent_count": 0, "query": "質問", "time_ms": 0.07512499996664701, "timestamp": "26-12-07 10:50:32"}
+{"hook": "test_built_index_can_be_searched:39", "rag_plus_context": false, "result_count": 2, "adjacent_count": 0, "query": "質問", "time_ms": 0.060416999986045994, "timestamp": "26-12-07 10:54:43"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "AIエンジニアリング 5つの工程", "time_ms": 0.34537499959697016, "timestamp": "26-12-07 10:54:49"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "LoRA 固定 学習", "time_ms": 0.2352920000703307, "timestamp": "26-12-07 10:56:37"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "エージェント ループ 仕組み 第3回", "time_ms": 0.19020800027647056, "timestamp": "26-12-07 10:58:22"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "AIエンジニアリング 5つの工程", "time_ms": 0.3372920000401791, "timestamp": "26-12-07 10:58:27"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "LoRA 固定 学習", "time_ms": 0.29266699948493624, "timestamp": "26-12-07 10:58:36"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "エージェント ループ 仕組み", "time_ms": 0.28212500001245644, "timestamp": "26-12-07 10:58:40"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "AIエンジニアリングの5つの工程", "time_ms": 0.3000409997184761, "timestamp": "26-12-07 10:58:43"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "LoRA 固定 学習", "time_ms": 0.31508400024904404, "timestamp": "26-12-07 10:58:45"}
+{"hook": "search_materials:94", "rag_plus_context": false, "result_count": 5, "adjacent_count": 0, "query": "エージェント ループ 仕組み", "time_ms": 0.2888749995690887, "timestamp": "26-12-07 10:58:52"}

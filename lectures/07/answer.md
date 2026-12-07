@@ -132,23 +132,48 @@
 ---  
 ### 発展1 の記録
 
-<!-- 発展1 まで進んだら書きます。API キーは書きません。 -->
-
-- 接続先と、使ったモデル：Gemini API
+- 接続先と、使ったモデル：接続先: `Gemini API` / モデル: `gemini-3.5-flash-lite`
 - API の仕様（認証・リクエストとレスポンスの形）：
+  - 方法: `curl`
   #### Request Header
-  - x-goog-api-key: `${GEMINI_API_KEY}`
-  - Content-Type: `application/json`
+  - `x-goog-api-key: ${GEMINI_API_KEY}`
+  - `Content-Type: application/json`
   #### Request Data
   - `{"contents":[{"role":"user","parts":[{"text":"桃太郎の話を3行で教えて"}]}]}`
   #### Response
   - 形式: `application/json`
   - `candidates[0].content.parts[0].text`: 桃から生まれた桃太郎が、犬・猿・キジを仲間にして鬼ヶ島へ行き、見事に鬼を退治して宝物を持って村へ帰りました。
-  
-- API キーの渡し方：AWS Secrets Managerから、
-- 観測した失敗と、その原因・修正の根拠： 失敗はなし
-- 動作の結果（Lambda のログなど）： 
-- 元に戻した結果（発展2 に進む場合。plan の最後の行と、ログの `Using model:`）：gemini-3.5-flash-lite
+
+- API キーの渡し方：
+> AWS Secrets Manager に Gemini API キーを保存し、`lambda.tf` の `data "aws_secretsmanager_secret" "app_api_key"` で既存シークレット（`simplechat/gemini-api-key`）の ARN を参照する。
+> 受け渡し方法：シークレットの ARN を Lambda の環境設定や IAM ポリシー（`secretsmanager:GetSecretValue` 等の参照権限）に紐づけ、Lambda 実行時に Secrets Manager から値を取得する。
+> 理由：API キーの値を Terraform やファイルに露出させないため。また、更新時のシークレット管理で対応しやすくするため。
+
+- 観測した失敗と、その原因・修正の根拠：主に Import Error とリクエスト／レスポンスデータの違い
+  - 事象:
+    1. CloudFront 経由のリクエストで `502` が発生し、Lambda ログに `Status: error`、`Error Type: Runtime.ImportModuleError` が記録され、モジュール読み込み失敗で実行が停止していた。
+    2. モジュール導入・再デプロイ後も、リクエスト／レスポンスの入出力形式の違いに起因するエラーが発生した（`500` Internal Server Error の発生）。
+  - 仮説/検証
+    1. モジュール不足の仮説と対応: パッケージ追加と `terraform apply` による再デプロイを実施。
+    2. Bedrock と Gemini の入出力・応答形式の違いへの対応: Gemini 対応向けに切り替えた処理・関数呼び出しの不整合を修正。
+    3. リクエスト／レスポンス `body` の取得方法の修正: `response['body']` が文字列等の場合に `.read()` 呼び出しで失敗したため、型に応じた取得・JSON パースへ変更して正常取得を確認。
+
+- 動作の結果（Lambda のログなど）：Lambda > Test より
+```json
+{
+  "statusCode": 200,
+  ...
+}
+```
+```text
+START RequestId: [RequestId] Version: $LATEST
+Processing message: こんにちはTEST
+Using model: us.amazon.nova-lite-v1:0
+Calling Bedrock invoke_model API with payload: {"messages": [{"role": "user", "content": [{"text": "こんにちはTEST"}]}], "inferenceConfig": {"maxTokens": 512, "stopSequences": [], "temperature": 0.7, "topP": 0.9}}
+Bedrock response: {"output": {"message": {"role": "assistant", "content": [{"text": "こんにちは！テストですね。どのようなご用件でしょうか？お手伝いできることがあれば教えてください！"}]}}}
+END RequestId: [RequestId]
+REPORT RequestId: [RequestId]	Duration: 886.32 ms	Billed Duration: 887 ms	Memory Size: 128 MB	Max Memory Used: 116 MB
+```
 
 ### 発展2 の記録
 

@@ -5,14 +5,6 @@ locals {
   chat_function_name = "${var.project_name}-chat"
 }
 
-# 実装で追加
-# Add: 既存のシークレット（メタデータ）を参照する
-# Add: # シークレット読み取り権限を chat_lambda ロールに付与を追加
-# Add: aws_lambda_function: GEMINI_SECRET_ARN = data.aws_secretsmanager_secret.app_api_key.arn
-data "aws_secretsmanager_secret" "app_api_key" {
-  name = "simplechat/gemini-api-key"
-}
-
 # Lambda が引き受ける実行ロール
 data "aws_iam_policy_document" "lambda_assume_role" {
   statement {
@@ -29,23 +21,6 @@ resource "aws_iam_role" "chat_lambda" {
   name               = "${var.project_name}-chat-lambda-role"
   assume_role_policy = data.aws_iam_policy_document.lambda_assume_role.json
 }
-
-# シークレット読み取り権限を chat_lambda ロールに付与
-data "aws_iam_policy_document" "lambda_gemini_secret" {
-  statement {
-    effect    = "Allow"
-    actions   = ["secretsmanager:GetSecretValue"]
-    resources = [data.aws_secretsmanager_secret.app_api_key.arn]
-  }
-}
-
-resource "aws_iam_role_policy" "lambda_gemini_secret" {
-  name   = "${aws_iam_role.chat_lambda.name}-gemini-secret"
-  role   = aws_iam_role.chat_lambda.id
-  policy = data.aws_iam_policy_document.lambda_gemini_secret.json
-}
-
-
 
 # CloudWatch Logs へログを書き込む権限（AWS 管理ポリシー）
 resource "aws_iam_role_policy_attachment" "chat_lambda_basic" {
@@ -110,7 +85,6 @@ resource "aws_lambda_function" "chat" {
     variables = {
       MODEL_ID                = var.model_id
       SHARED_BEDROCK_ROLE_ARN = var.shared_bedrock_role_arn
-      GEMINI_SECRET_ARN = data.aws_secretsmanager_secret.app_api_key.arn
     }
   }
 

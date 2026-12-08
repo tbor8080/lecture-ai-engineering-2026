@@ -95,13 +95,11 @@
     - API エンドポイント：`aws_api_gateway_*`（chatbot REST API、`/chat` リソース、cognito オーソライザ、`prod` ステージ）
     - チャット処理（バックエンド）：`aws_lambda_function.chat`、`aws_iam_role.chat_lambda`（Bedrock 権限・基本実行権限）
     - ログ：`aws_cloudwatch_log_group.chat_lambda`
-  - 月額試算：
-  - `nova-lite` 単価：input $\frac{\$0.06}{10^6\text{ tokens}}$ / output $\frac{\$0.24}{10^6\text{ tokens}}$
-  - 1回あたりのトークン数：入力 96 tokens / 出力 56 tokens
-    - **1回あたりの計算**：
-      $$\frac{96}{10^6} \times \$0.06 + \frac{56}{10^6} \times \$0.24 = \mathbf{\$0.0000192\text{ / 回}}$$
-    - **月額概算（20,000回利用時）**：
-      $$20,000 \times \$0.0000192 = \mathbf{\$0.384\text{ / 月}}$$
+    - 月額試算：
+      - `nova-lite` 単価：input $\frac{\$0.06}{10^6\text{ tokens}}$ / output $\frac{\$0.24}{10^6\text{ tokens}}$
+      - 1回あたりのトークン数：入力 96 tokens / 出力 56 tokens
+      - 1回あたりの計算：$\frac{96}{10^6} \times 0.06 + \frac{56}{10^6} \times 0.24 = 0.0000192\text{ USD/回}$
+      - 月額概算（20,000回利用時）：$20,000 \times 0.0000192 = \mathbf{0.384\text{ USD/月}}$
 - AI ツールを使った箇所と、自分で確かめた範囲：
   - 月額試算を Amazon の [Amazon Bedrock の料金](https://aws.amazon.com/jp/bedrock/pricing/) などを参考にし、生成 AI に計算方法を聞きながら、最終的な Bedrock の計算にたどり着いた。
   - 構成については、`terraform state list`を実行し、生成 AIに聞きながらそれぞれの構成について学んだ。

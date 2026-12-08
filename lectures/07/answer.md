@@ -96,9 +96,12 @@
     - チャット処理（バックエンド）：`aws_lambda_function.chat`、`aws_iam_role.chat_lambda`（Bedrock 権限・基本実行権限）
     - ログ：`aws_cloudwatch_log_group.chat_lambda`
   - 月額試算：
-    - `nova-lite`：input: `$0.06 / 1M` / output: `$0.24 / 1M`
-    - 入力/出力合算：$\frac{96}{1,000,000}\times 0.06+\frac{56}{1,000,000}\times 0.24 = 0.0000192$
-    - 月額概算（20,000回利用時）：$20,000 \times 0.0000192 = \mathbf{\$0.384\text{ / 月}}$
+  - `nova-lite` 単価：input $\frac{\$0.06}{10^6\text{ tokens}}$ / output $\frac{\$0.24}{10^6\text{ tokens}}$
+  - 1回あたりのトークン数：入力 96 tokens / 出力 56 tokens
+    - **1回あたりの計算**：
+      $$\frac{96}{10^6} \times \$0.06 + \frac{56}{10^6} \times \$0.24 = \mathbf{\$0.0000192\text{ / 回}}$$
+    - **月額概算（20,000回利用時）**：
+      $$20,000 \times \$0.0000192 = \mathbf{\$0.384\text{ / 月}}$$
 - AI ツールを使った箇所と、自分で確かめた範囲：
   - 月額試算を Amazon の [Amazon Bedrock の料金](https://aws.amazon.com/jp/bedrock/pricing/) などを参考にし、生成 AI に計算方法を聞きながら、最終的な Bedrock の計算にたどり着いた。
   - 構成については、`terraform state list`を実行し、生成 AIに聞きながらそれぞれの構成について学んだ。
@@ -106,7 +109,6 @@
   - 月額試算で、そのほかの Lambda なども同様に計算すればよいことが分かった。
   - 一つのサービスの立ち上げにさまざまなサービスが絡み合っていることが分かった。
   - Bedrockのモデル変更では、速度の差はログを確認しても差を感じないが、回答内容ではモデルサイズによって、揺らぎの大きさの違いが見て取れた。
-  - Bedrockから、Geminiへの変更では、
 
 --- 
 (実装・発展1・発展2 は下の欄に書きます)
@@ -136,7 +138,7 @@
 - API の仕様（認証・リクエストとレスポンスの形）：
   - 方法: `curl`
   #### Request Header
-  - `x-goog-api-key: ${GEMINI_API_KEY}`
+  - `x-goog-api-key: <GEMINI_API_KEY>`
   - `Content-Type: application/json`
   #### Request Data
   - `{"contents":[{"role":"user","parts":[{"text":"桃太郎の話を3行で教えて"}]}]}`
@@ -198,6 +200,6 @@ REPORT RequestId: [RequestId]	Duration: 886.32 ms	Billed Duration: 887 ms	Memory
      期限を過ぎても発展を続ける場合は「後で行う」を選んで予定の時期を書き、片付けたらこの欄を書き直して push します。 -->
 
 - 片付けの状況：済 / ~~後で行う（予定の時期：　　）~~
-- `terraform destroy` の最後の行：
-- state 用のバケットの削除（`delete-state-bucket.sh` の最後の行。バケット名に含まれるアカウント ID は伏せます）：
+- `terraform destroy` の最後の行：Destroy complete! Resources: 36 destroyed.
+- state 用のバケットの削除（`delete-state-bucket.sh` の最後の行。バケット名に含まれるアカウント ID は伏せます）：バケット simplechat-tfstate-`<ACCOUNT_ID>`-us-east-1 を削除しました。
 

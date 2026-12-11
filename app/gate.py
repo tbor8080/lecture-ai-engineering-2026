@@ -158,13 +158,15 @@ def check_answer(answer: str, called: list[str], search_errors: list[str], expec
     """
     cited = {int(n) for n in CITATION.findall(answer)}
     # TODO(第8回 宿題・実装): 回答に書いたページが retrieved に含まれるかを確かめるルールを足そう
-    print(cited)
+    # any(str(page) in answer for _, page in retrieved)
+    cited_pages = {int(m) for m in re.findall(r"p\.\s*(\d+)", answer)}
+    retrieved_pages = {page for _, page in retrieved}
     return {
         "citation": bool(cited),
         "searched": "search_materials" in called,
         "no_search_error": not search_errors,
         "expected_lecture": expect_lecture in cited,
-        "cited_pages_retrieved": retrieved in cited,
+        "cited_pages_retrieved": cited_pages.issubset(retrieved_pages),
     }
 
 

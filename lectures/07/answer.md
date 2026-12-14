@@ -81,7 +81,7 @@
 
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
-- どこまで進んだか：基礎 / 実装
+- どこまで進んだか：基礎 / 実装 / 発展1
 - やったこと：
   - Terraform を使って AWS 上に認証機能付き AI チャットボットの環境を構築し、ログイン後のチャット利用や未認証アクセス時の拒否（HTTP 401）を確認した。
   - `terraform state list` や CloudWatch Logs を使って構成リソースと動作ログ（トークン数・実行時間）を確認し、Bedrock の月額試算を行った。
@@ -95,10 +95,11 @@
     - API エンドポイント：`aws_api_gateway_*`（chatbot REST API、`/chat` リソース、cognito オーソライザ、`prod` ステージ）
     - チャット処理（バックエンド）：`aws_lambda_function.chat`、`aws_iam_role.chat_lambda`（Bedrock 権限・基本実行権限）
     - ログ：`aws_cloudwatch_log_group.chat_lambda`
-  - 月額試算：
-    - `nova-lite`：input: `$0.06 / 1M` / output: `$0.24 / 1M`
-    - 入力/出力合算：$\frac{96}{1,000,000}\times 0.06+\frac{56}{1,000,000}\times 0.24 = 0.0000192$
-    - 月額概算（20,000回利用時）：$20,000 \times 0.0000192 = \mathbf{\$0.384\text{ / 月}}$
+    - 月額試算：
+      - `nova-lite` 単価：input $\frac{\$0.06}{10^6\text{ tokens}}$ / output $\frac{\$0.24}{10^6\text{ tokens}}$
+      - 1回あたりのトークン数：入力 96 tokens / 出力 56 tokens
+      - 1回あたりの計算：$\frac{96}{10^6} \times 0.06 + \frac{56}{10^6} \times 0.24 = 0.0000192\text{ USD/回}$
+      - 月額概算（20,000回利用時）：$20,000 \times 0.0000192 = \mathbf{0.384\text{ USD/月}}$
 - AI ツールを使った箇所と、自分で確かめた範囲：
   - 月額試算を Amazon の [Amazon Bedrock の料金](https://aws.amazon.com/jp/bedrock/pricing/) などを参考にし、生成 AI に計算方法を聞きながら、最終的な Bedrock の計算にたどり着いた。
   - 構成については、`terraform state list`を実行し、生成 AIに聞きながらそれぞれの構成について学んだ。
@@ -106,7 +107,6 @@
   - 月額試算で、そのほかの Lambda なども同様に計算すればよいことが分かった。
   - 一つのサービスの立ち上げにさまざまなサービスが絡み合っていることが分かった。
   - Bedrockのモデル変更では、速度の差はログを確認しても差を感じないが、回答内容ではモデルサイズによって、揺らぎの大きさの違いが見て取れた。
-  - Bedrockから、Geminiへの変更では、
 
 --- 
 (実装・発展1・発展2 は下の欄に書きます)
@@ -136,7 +136,7 @@
 - API の仕様（認証・リクエストとレスポンスの形）：
   - 方法: `curl`
   #### Request Header
-  - `x-goog-api-key: ${GEMINI_API_KEY}`
+  - `x-goog-api-key: <GEMINI_API_KEY>`
   - `Content-Type: application/json`
   #### Request Data
   - `{"contents":[{"role":"user","parts":[{"text":"桃太郎の話を3行で教えて"}]}]}`
@@ -165,10 +165,11 @@
   ...
 }
 ```
+- 反省点: 発展項目1では中身をGeminiへ変更したが、ログの表示文言を変更し忘れたため、ログ上はBedrock（`us.amazon.nova-lite-v1:0`）のように表示される状態になってしまった。`terraform.tfvars`の`model_id`を別方法で渡していた点も含め、実態と表示・設定管理が一致していないと確認時の誤認や手戻りの原因になることを学んだ。今後は変更に伴う表示文言や設定の更新漏れを防ぎ、実態とログが一致しているかまで確実に確認できるようにしたい。
 ```text
 START RequestId: [RequestId] Version: $LATEST
 Processing message: こんにちはTEST
-Using model: us.amazon.nova-lite-v1:0
+Using model: `us.amazon.nova-lite-v1:0`
 Calling Bedrock invoke_model API with payload: {"messages": [{"role": "user", "content": [{"text": "こんにちはTEST"}]}], "inferenceConfig": {"maxTokens": 512, "stopSequences": [], "temperature": 0.7, "topP": 0.9}}
 Bedrock response: {"output": {"message": {"role": "assistant", "content": [{"text": "こんにちは！テストですね。どのようなご用件でしょうか？お手伝いできることがあれば教えてください！"}]}}}
 END RequestId: [RequestId]
@@ -198,6 +199,6 @@ REPORT RequestId: [RequestId]	Duration: 886.32 ms	Billed Duration: 887 ms	Memory
      期限を過ぎても発展を続ける場合は「後で行う」を選んで予定の時期を書き、片付けたらこの欄を書き直して push します。 -->
 
 - 片付けの状況：済 / ~~後で行う（予定の時期：　　）~~
-- `terraform destroy` の最後の行：
-- state 用のバケットの削除（`delete-state-bucket.sh` の最後の行。バケット名に含まれるアカウント ID は伏せます）：
+- `terraform destroy` の最後の行：Destroy complete! Resources: 36 destroyed.
+- state 用のバケットの削除（`delete-state-bucket.sh` の最後の行。バケット名に含まれるアカウント ID は伏せます）：バケット simplechat-tfstate-`<ACCOUNT_ID>`-us-east-1 を削除しました。
 

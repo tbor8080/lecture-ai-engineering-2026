@@ -34,7 +34,7 @@ EXPERIMENT = "lec08-gate"
 
 # 回答の中の出典「第N回・PDF p.N」。N（回）を取り出す
 CITATION = re.compile(r"第\s*(\d+)\s*回\s*[・･、,]?\s*PDF\s*p\.?\s*\d+")
-CHECK_NAMES = {"citation": "出典", "searched": "検索", "no_search_error": "検索エラーなし", "expected_lecture": "根拠の回"}
+CHECK_NAMES = {"citation": "出典", "searched": "検索", "no_search_error": "検索エラーなし", "expected_lecture": "根拠の回", "cited_pages_retrieved":"出典のページ"}
 
 # 答えを決めるもの（モデル・指示・参照データ・行動・物差し）と、run に記録する項目の対応
 CATEGORIES = {
@@ -158,11 +158,15 @@ def check_answer(answer: str, called: list[str], search_errors: list[str], expec
     """
     cited = {int(n) for n in CITATION.findall(answer)}
     # TODO(第8回 宿題・実装): 回答に書いたページが retrieved に含まれるかを確かめるルールを足そう
+    # any(str(page) in answer for _, page in retrieved)
+    cited_pages = {int(m) for m in re.findall(r"p\.\s*(\d+)", answer)}
+    retrieved_pages = {page for _, page in retrieved}
     return {
         "citation": bool(cited),
         "searched": "search_materials" in called,
         "no_search_error": not search_errors,
         "expected_lecture": expect_lecture in cited,
+        "cited_pages_retrieved": cited_pages.issubset(retrieved_pages),
     }
 
 

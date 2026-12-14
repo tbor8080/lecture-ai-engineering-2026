@@ -81,7 +81,7 @@
 
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
-- どこまで進んだか：基礎 / 実装
+- どこまで進んだか：基礎 / 実装 / 発展1
 - やったこと：
   - Terraform を使って AWS 上に認証機能付き AI チャットボットの環境を構築し、ログイン後のチャット利用や未認証アクセス時の拒否（HTTP 401）を確認した。
   - `terraform state list` や CloudWatch Logs を使って構成リソースと動作ログ（トークン数・実行時間）を確認し、Bedrock の月額試算を行った。
@@ -165,10 +165,11 @@
   ...
 }
 ```
+- 反省点: 発展項目1では中身をGeminiへ変更したが、ログの表示文言を変更し忘れたため、ログ上はBedrock（`us.amazon.nova-lite-v1:0`）のように表示される状態になってしまった。`terraform.tfvars`の`model_id`を別方法で渡していた点も含め、実態と表示・設定管理が一致していないと確認時の誤認や手戻りの原因になることを学んだ。今後は変更に伴う表示文言や設定の更新漏れを防ぎ、実態とログが一致しているかまで確実に確認できるようにしたい。
 ```text
 START RequestId: [RequestId] Version: $LATEST
 Processing message: こんにちはTEST
-Using model: us.amazon.nova-lite-v1:0
+Using model: `us.amazon.nova-lite-v1:0`
 Calling Bedrock invoke_model API with payload: {"messages": [{"role": "user", "content": [{"text": "こんにちはTEST"}]}], "inferenceConfig": {"maxTokens": 512, "stopSequences": [], "temperature": 0.7, "topP": 0.9}}
 Bedrock response: {"output": {"message": {"role": "assistant", "content": [{"text": "こんにちは！テストですね。どのようなご用件でしょうか？お手伝いできることがあれば教えてください！"}]}}}
 END RequestId: [RequestId]

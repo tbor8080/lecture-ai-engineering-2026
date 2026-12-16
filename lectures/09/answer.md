@@ -5,7 +5,7 @@
 ## 使った環境
 
 - 使った環境：open-quri（手元のパソコン）.devcontainer 
-- 使ったモデル（open-quri のとき。トレースの `[versions]` の `model=gemini3.5-flash-lite`）：
+- 使ったモデル（open-quri のとき。トレースの `[versions]` の `model=`）：gemini3.5-flash-lite
 
 ## 質問と判定
 
